@@ -2,8 +2,8 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
-  site: 'https://paveg.github.io',
-  base: process.env.NODE_ENV === 'production' ? '/similarity-go-web' : '/',
+  site: 'https://similarity-go-web.pages.dev',
+  base: '/',
   integrations: [
     starlight({
       title: 'similarity-go',
