@@ -1,0 +1,46 @@
+{
+  "name": "similarity-go-web",
+  "version": "1.0.0",
+  "description": "Documentation website for similarity-go - A Go code similarity detection CLI tool using AST analysis",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev", 
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "lint": "astro check"
+  },
+  "keywords": [
+    "go",
+    "golang", 
+    "code-similarity",
+    "ast-analysis",
+    "duplicate-code",
+    "cli-tool",
+    "documentation",
+    "astro",
+    "starlight"
+  ],
+  "author": "paveg",
+  "license": "MIT",
+  "homepage": "https://paveg.github.io/similarity-go-web/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/paveg/similarity-go-web.git"
+  },
+  "bugs": {
+    "url": "https://github.com/paveg/similarity-go/issues"
+  },
+  "packageManager": "pnpm@10.13.1",
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/starlight": "^0.35.2",
+    "@tailwindcss/vite": "^4.1.12",
+    "@types/node": "^24.3.0",
+    "astro": "^5.13.4",
+    "tailwindcss": "^4.1.12",
+    "typescript": "^5.9.2"
+  }
+}

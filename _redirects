@@ -1,0 +1,11 @@
+# Cloudflare Pages redirects
+
+# Production deployment uses /similarity-go-web base path
+# Root redirect to base path (only needed in production with base path)
+/ /similarity-go-web/ 301
+
+# Handle old GitHub Pages URLs (if migrating)
+# /old-url /similarity-go-web/new-url 301
+
+# SPA fallback routing
+/*  /similarity-go-web/index.html  200

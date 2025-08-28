@@ -1,0 +1,79 @@
+---
+title: similarity-go
+description: AST解析を使用したGoコード類似性検出CLIツール
+template: splash
+hero:
+  tagline: 強力なAST解析でGoコードベース内の重複と類似のコードパターンを発見
+  actions:
+    - text: はじめる
+      link: /ja/getting-started/installation/
+      icon: right-arrow
+      variant: primary
+    - text: GitHubで見る
+      link: https://github.com/paveg/similarity-go
+      icon: external
+      variant: secondary
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import Demo from '../../../components/Demo.astro';
+import PerformanceChart from '../../../components/PerformanceChart.astro';
+
+## なぜ similarity-go？
+
+similarity-goは、Go開発者がコードベース内の重複と類似のコードパターンを特定するのに役立つ強力なCLIツールです。GoのAbstract Syntax Tree（AST）解析を活用することで、単純なテキストマッチングを超えた正確で意味のある類似性検出を提供します。
+
+<CardGrid>
+  <Card title="🚀 高速解析" icon="rocket">
+    GoのネイティブAST解析による超高速コード解析
+  </Card>
+  <Card title="🎯 正確な検出" icon="star">
+    テキストの一致だけでなく、意味的類似性を検出する洗練されたアルゴリズム
+  </Card>
+  <Card title="⚙️ 設定可能" icon="setting">
+    類似性しきい値と無視パターンをカスタマイズしてニーズに合わせて調整
+  </Card>
+  <Card title="📊 豊富な出力" icon="document">
+    JSON、YAML、人間が読みやすいレポートなど複数の出力形式
+  </Card>
+</CardGrid>
+
+## インタラクティブデモ
+
+ブラウザで直接similarity-goを試してみましょう：
+
+<Demo />
+
+## 主な機能
+
+### AST基盤解析
+単純なテキストベースのツールとは異なり、similarity-goはGoのAbstract Syntax Treeを使用してコードの構造を解析します。これにより、変数名、コメント、フォーマットが異なっていても、機能的に類似したコードを検出できます。
+
+### 設定可能な類似性しきい値
+検出感度をプロジェクトのニーズに合わせて微調整できます。異なるタイプの類似性に対して異なるしきい値を設定できます。
+
+### 複数の出力形式
+ワークフローに最適な形式で結果を取得：
+- 人間が読みやすいコンソール出力
+- プログラム処理用JSON
+- 設定管理用YAML
+- 人気のCI/CDシステムとの統合
+
+### パフォーマンス最適化
+大規模なコードベースでも、並列処理と効率的なメモリ使用によりスピードを重視して構築されています。
+
+<PerformanceChart />
+
+## はじめに
+
+Goコードの類似性を見つける準備はできましたか？
+
+1. システムに[similarity-goをインストール](/ja/getting-started/installation/)
+2. [クイックスタートガイド](/ja/getting-started/quick-start/)に従って最初の解析を実行
+3. 高度な使用法については[APIリファレンス](/ja/api/commands/)を探索
+
+## コミュニティ & サポート
+
+- 🐛 [問題を報告](https://github.com/paveg/similarity-go/issues)
+- 💬 [ディスカッション](https://github.com/paveg/similarity-go/discussions)
+- 📖 [コントリビューティングガイド](https://github.com/paveg/similarity-go/blob/main/CONTRIBUTING.md)

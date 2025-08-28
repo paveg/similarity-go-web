@@ -1,0 +1,269 @@
+---
+// Interactive demo component for similarity-go
+---
+
+<div class="demo-container">
+  <div class="text-center mb-8">
+    <h3 class="text-2xl font-bold mb-2 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">🚀 Interactive Demo</h3>
+    <p class="text-gray-600 dark:text-gray-400">Experience similarity-go's AST analysis in real-time</p>
+  </div>
+  
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="space-y-4">
+      <div class="flex items-center justify-between">
+        <label class="block text-sm font-medium">📝 Go Code Input</label>
+        <button id="reset-code" class="text-xs px-2 py-1 text-blue-600 hover:text-blue-800 transition-colors">Reset Sample</button>
+      </div>
+      <div class="relative">
+        <textarea 
+          id="code-input" 
+          class="w-full h-80 p-4 bg-gray-900 text-gray-100 font-mono text-sm rounded-lg border border-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none resize-none shadow-lg"
+          placeholder="package main
+
+import &quot;fmt&quot;
+
+func processUserV1(name string, age int) {
+    if name == &quot;&quot; {
+        fmt.Println(&quot;Name required&quot;)
+        return
+    }
+    if age < 0 {
+        fmt.Println(&quot;Invalid age&quot;)
+        return
+    }
+    fmt.Printf(&quot;User: %s, Age: %d\n&quot;, name, age)
+}
+
+func processUserV2(username string, userAge int) {
+    if username == &quot;&quot; {
+        fmt.Println(&quot;Name required&quot;)
+        return
+    }
+    if userAge < 0 {
+        fmt.Println(&quot;Invalid age&quot;)
+        return
+    }
+    fmt.Printf(&quot;User: %s, Age: %d\n&quot;, username, userAge)
+}"
+        ></textarea>
+        <div class="absolute bottom-3 right-3 text-xs text-gray-500">Lines: <span id="line-count">0</span></div>
+      </div>
+    </div>
+    
+    <div class="space-y-4">
+      <div class="flex justify-between items-center">
+        <label class="block text-sm font-medium">🔍 Analysis Result</label>
+        <button 
+          id="analyze-btn" 
+          class="px-6 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg transform hover:scale-105"
+        >
+          <span id="btn-text">⚡ Analyze Code</span>
+        </button>
+      </div>
+      <div 
+        id="output" 
+        class="demo-output h-80 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 overflow-y-auto shadow-inner"
+      >
+        <div class="text-gray-400 italic flex items-center justify-center h-full">
+          <div class="text-center">
+            <div class="text-3xl mb-2">🤖</div>
+            <div>Click "Analyze Code" to see AST-based similarity analysis</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mt-8 p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
+    <div class="flex items-start space-x-3">
+      <div class="text-yellow-600 dark:text-yellow-400 text-lg">💡</div>
+      <div class="text-sm text-yellow-800 dark:text-yellow-200">
+        <p><strong>Demo Note:</strong> This is a simulated analysis for demonstration. The actual similarity-go CLI provides:</p>
+        <ul class="mt-2 space-y-1 text-xs">
+          <li>• Real AST parsing and structural analysis</li>
+          <li>• Support for entire Go projects and modules</li>
+          <li>• Advanced similarity algorithms with configurable thresholds</li>
+          <li>• JSON, YAML, and detailed console output formats</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const codeInput = document.getElementById('code-input');
+  const analyzeBtn = document.getElementById('analyze-btn');
+  const btnText = document.getElementById('btn-text');
+  const output = document.getElementById('output');
+  const resetBtn = document.getElementById('reset-code');
+  const lineCount = document.getElementById('line-count');
+  
+  const defaultCode = `package main
+
+import "fmt"
+
+func processUserV1(name string, age int) {
+    if name == "" {
+        fmt.Println("Name required")
+        return
+    }
+    if age < 0 {
+        fmt.Println("Invalid age")
+        return
+    }
+    fmt.Printf("User: %s, Age: %d\\n", name, age)
+}
+
+func processUserV2(username string, userAge int) {
+    if username == "" {
+        fmt.Println("Name required")
+        return
+    }
+    if userAge < 0 {
+        fmt.Println("Invalid age")
+        return
+    }
+    fmt.Printf("User: %s, Age: %d\\n", username, userAge)
+}`;
+  
+  // Load default sample code
+  codeInput.value = defaultCode;
+  updateLineCount();
+  
+  // Reset button functionality
+  resetBtn.addEventListener('click', function() {
+    codeInput.value = defaultCode;
+    updateLineCount();
+    output.innerHTML = '<div class="text-gray-400 italic flex items-center justify-center h-full"><div class="text-center"><div class="text-3xl mb-2">🤖</div><div>Click "Analyze Code" to see AST-based similarity analysis</div></div></div>';
+  });
+  
+  // Update line count
+  function updateLineCount() {
+    const lines = codeInput.value.split('\\n').length;
+    lineCount.textContent = lines;
+  }
+  
+  codeInput.addEventListener('input', updateLineCount);
+
+  analyzeBtn.addEventListener('click', function() {
+    const code = codeInput.value.trim();
+    
+    if (!code) {
+      output.innerHTML = '<div class="text-red-400 p-4 text-center"><div class="text-2xl mb-2">⚠️</div><div>Please provide some Go code to analyze.</div></div>';
+      return;
+    }
+    
+    // Simulate analysis with enhanced UI
+    analyzeBtn.disabled = true;
+    btnText.innerHTML = '🔄 Analyzing...';
+    
+    // Enhanced loading state
+    output.innerHTML = `
+      <div class="flex flex-col items-center justify-center h-full space-y-4 text-center">
+        <div class="animate-spin text-4xl">⚙️</div>
+        <div class="space-y-2">
+          <div class="text-blue-600 dark:text-blue-400 font-medium">Parsing Abstract Syntax Tree...</div>
+          <div class="w-48 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+            <div class="bg-blue-500 h-2 rounded-full animate-pulse" style="width: 60%"></div>
+          </div>
+          <div class="text-sm text-gray-500">Analyzing function similarities</div>
+        </div>
+      </div>
+    `;
+    
+    setTimeout(() => {
+      // Enhanced simulated analysis result with better formatting
+      output.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center space-x-2 text-green-600 dark:text-green-400">
+            <span class="text-xl">✅</span>
+            <span class="font-semibold">Analysis Complete</span>
+            <span class="text-xs bg-green-100 dark:bg-green-900/30 px-2 py-1 rounded">0.023s</span>
+          </div>
+          
+          <div class="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg border-l-4 border-blue-500">
+            <div class="font-semibold text-blue-800 dark:text-blue-200 mb-2">📊 Similarity Report</div>
+            <div class="text-sm text-blue-700 dark:text-blue-300">
+              Found <strong>2 similar functions</strong> with <strong class="text-orange-600 dark:text-orange-400">87.3%</strong> similarity
+            </div>
+          </div>
+          
+          <div class="space-y-3">
+            <div class="bg-gray-50 dark:bg-gray-800 p-3 rounded">
+              <div class="font-mono text-sm">
+                <div class="text-purple-600 dark:text-purple-400 font-semibold mb-1">📄 Similar Functions:</div>
+                <div class="text-gray-700 dark:text-gray-300 space-y-1">
+                  <div>• <code class="bg-gray-200 dark:bg-gray-700 px-1 rounded">processUserV1</code> (lines 5-15)</div>
+                  <div>• <code class="bg-gray-200 dark:bg-gray-700 px-1 rounded">processUserV2</code> (lines 17-27)</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded">
+              <div class="font-semibold text-yellow-800 dark:text-yellow-200 mb-2">🔍 Key Differences:</div>
+              <ul class="text-sm text-yellow-700 dark:text-yellow-300 space-y-1">
+                <li>• Parameter names: <code>name/username</code>, <code>age/userAge</code></li>
+                <li>• Function names: <code>processUserV1/processUserV2</code></li>
+                <li>• Identical logic structure and validation patterns</li>
+              </ul>
+            </div>
+            
+            <div class="bg-green-50 dark:bg-green-900/20 p-3 rounded">
+              <div class="font-semibold text-green-800 dark:text-green-200 mb-2">💡 Refactoring Suggestion:</div>
+              <p class="text-sm text-green-700 dark:text-green-300">
+                Consider creating a single function with consistent parameter names to eliminate code duplication and improve maintainability.
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      analyzeBtn.disabled = false;
+      btnText.innerHTML = '⚡ Analyze Code';
+    }, 2000);
+  });
+});
+</script>
+
+<style>
+.demo-container {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(147, 51, 234, 0.05) 100%);
+  border-radius: 1rem;
+  padding: 2rem;
+  border: 1px solid rgba(59, 130, 246, 0.1);
+}
+
+.demo-output {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+#analyze-btn:hover {
+  background-size: 200% 200%;
+  animation: gradient 2s ease infinite;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+</style>

@@ -1,0 +1,79 @@
+---
+title: similarity-go
+description: A Go code similarity detection CLI tool using AST analysis
+template: splash
+hero:
+  tagline: Find duplicate and similar code patterns in your Go codebase with powerful AST analysis
+  actions:
+    - text: Get Started
+      link: /getting-started/installation/
+      icon: right-arrow
+      variant: primary
+    - text: View on GitHub
+      link: https://github.com/paveg/similarity-go
+      icon: external
+      variant: secondary
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import Demo from '../../components/Demo.astro';
+import PerformanceChart from '../../components/PerformanceChart.astro';
+
+## Why similarity-go?
+
+similarity-go is a powerful CLI tool designed to help Go developers identify duplicate and similar code patterns in their codebases. By leveraging Go's Abstract Syntax Tree (AST) analysis, it provides accurate and meaningful similarity detection that goes beyond simple text matching.
+
+<CardGrid>
+  <Card title="🚀 Fast Analysis" icon="rocket">
+    Built with Go's native AST parsing for lightning-fast code analysis
+  </Card>
+  <Card title="🎯 Accurate Detection" icon="star">
+    Uses sophisticated algorithms to detect semantic similarities, not just textual matches
+  </Card>
+  <Card title="⚙️ Configurable" icon="setting">
+    Customize similarity thresholds and ignore patterns to fit your needs
+  </Card>
+  <Card title="📊 Rich Output" icon="document">
+    Multiple output formats including JSON, YAML, and human-readable reports
+  </Card>
+</CardGrid>
+
+## Interactive Demo
+
+Try similarity-go directly in your browser:
+
+<Demo />
+
+## Key Features
+
+### AST-Based Analysis
+Unlike simple text-based tools, similarity-go analyzes the structure of your code using Go's Abstract Syntax Tree. This means it can detect functionally similar code even when variable names, comments, or formatting differ.
+
+### Configurable Similarity Thresholds
+Fine-tune the detection sensitivity to match your project's needs. Set different thresholds for different types of similarities.
+
+### Multiple Output Formats
+Get results in the format that works best for your workflow:
+- Human-readable console output
+- JSON for programmatic processing  
+- YAML for configuration management
+- Integration with popular CI/CD systems
+
+### Performance Optimized
+Built for speed with parallel processing and efficient memory usage, even on large codebases.
+
+<PerformanceChart />
+
+## Getting Started
+
+Ready to start finding similarities in your Go code? 
+
+1. [Install similarity-go](/getting-started/installation/) on your system
+2. Follow our [Quick Start Guide](/getting-started/quick-start/) to run your first analysis
+3. Explore the [API Reference](/api/commands/) for advanced usage
+
+## Community & Support
+
+- 🐛 [Report Issues](https://github.com/paveg/similarity-go/issues)
+- 💬 [Discussions](https://github.com/paveg/similarity-go/discussions)
+- 📖 [Contributing Guide](https://github.com/paveg/similarity-go/blob/main/CONTRIBUTING.md)
